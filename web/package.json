@@ -1,0 +1,22 @@
+{
+  "name": "rustdocs-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "cd .. && wasm-pack build crates/wasm --target web --out-dir ../../web/src/pkg --release",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.13",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.4"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

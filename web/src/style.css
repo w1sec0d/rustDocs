@@ -1,0 +1,35 @@
+:root {
+  --ink: #1d1f21;
+  --muted: #6b6f76;
+  --paper: #ffffff;
+  --desk: #f3f2ef;
+  --line: #e2e0db;
+  --ok: #2f7d4f;
+  --warn: #a86a12;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+}
+body { margin: 0; }
+.bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 650; }
+.doc-name { color: var(--muted); font-size: 14px; }
+.status { margin-left: auto; font-size: 13px; color: var(--muted); }
+.status::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 6px; background: var(--muted); vertical-align: 1px;
+}
+.status[data-state="online"]::before { background: var(--ok); }
+.status[data-state="offline"]::before { background: var(--warn); }
+.page {
+  max-width: 760px; margin: 32px auto; padding: 56px 64px; min-height: 70vh;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+}
+.ProseMirror {
+  outline: none; font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; line-height: 1.6; white-space: pre-wrap; min-height: 60vh;
+}
+.ProseMirror p { margin: 0 0 0.6em; }

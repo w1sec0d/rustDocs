@@ -1,0 +1,15 @@
+[package]
+name = "rustdocs-wasm"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rustdocs-crdt = { path = "../crdt" }
+wasm-bindgen = "0.2"
+serde_json = "1"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
