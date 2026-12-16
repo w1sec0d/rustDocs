@@ -30,6 +30,13 @@ cargo test --workspace                 # engine + server integration tests
 pnpm -C e2e install && pnpm -C e2e exec playwright test
 ```
 
+## Package
+
+```sh
+scripts/zip.sh            # writes rustdocs.zip: source only, nothing that .gitignore excludes
+scripts/zip.sh out.zip    # custom output path
+```
+
 ## Sync protocol
 
 JSON over `ws://host/ws/{doc}`:

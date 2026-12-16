@@ -7,3 +7,4 @@ web/src/pkg/
 *.db-shm
 e2e/test-results/
 e2e/playwright-report/
+/rustdocs*.zip
