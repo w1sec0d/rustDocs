@@ -35,7 +35,17 @@ pnpm -C e2e install && pnpm -C e2e exec playwright test
 ```sh
 scripts/zip.sh            # writes rustdocs.zip: source only, nothing that .gitignore excludes
 scripts/zip.sh out.zip    # custom output path
+NO_PNPM=1 scripts/zip.sh  # leave out the bundled pnpm
 ```
+
+The zip includes a standalone pnpm 12.16.1 for Linux x64, with Node built in, at `tools/pnpm/`. Use it on a minimal machine that has no Node or pnpm:
+
+```sh
+unzip rustdocs.zip -d rustdocs && cd rustdocs
+tools/pnpm/pnpm -C web install && tools/pnpm/pnpm -C web build
+```
+
+Keep `tools/pnpm/dist/` next to the binary. For another platform, set `PNPM_PLATFORM` (`linux-arm64`, `linux-x64-musl` for Alpine, …) and `PNPM_SHA256` (from the GitHub release).
 
 ## Sync protocol
 
